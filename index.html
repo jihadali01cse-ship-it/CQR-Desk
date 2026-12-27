@@ -255,6 +255,38 @@ body.dark #studentSection .section-title{color:#f0bd79}
  .sci-help{font-size:11px}
 }
 
+
+/* Scientific calculator: compact desktop workspace and touch-friendly mobile */
+.scientific-panel{max-width:1000px;width:100%;padding:20px;overflow:visible}
+.scientific-display{margin-bottom:10px;padding:12px 16px;background:var(--bg)}
+#sciDisplay{height:48px;font-size:32px}
+.sci-mode{margin-bottom:12px}
+.sci-workspace{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:stretch}
+.sci-functions{display:flex;flex-direction:column;gap:8px;min-width:0}
+.sci-special,.sci-fn-grid,.sci-numbers{display:grid;gap:7px;min-width:0}
+.sci-special,.sci-fn-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sci-special button{grid-column:auto!important}
+.sci-numbers{grid-template-columns:repeat(5,minmax(0,1fr));align-content:start}
+.sci-workspace button{min-width:0;min-height:46px;padding:5px 2px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:17px;font-weight:650;touch-action:manipulation}
+.sci-workspace .sci-fn{background:color-mix(in srgb,var(--primary) 10%,var(--surface));color:var(--primary)}
+.sci-workspace .sci-ac{background:#a43c3c;color:white}
+.sci-workspace .sci-equals{grid-column:span 3;background:var(--primary);color:white}
+.sci-workspace button:hover{border-color:var(--primary)}
+.sci-workspace button:active{transform:scale(.97)}
+.sci-help{font-size:11px;line-height:1.5}
+@media(min-width:761px){.sci-workspace{gap:20px}.sci-fn-grid{flex:1;grid-auto-rows:1fr}.sci-numbers{grid-auto-rows:minmax(46px,1fr)}}
+@media(max-width:760px){
+ .scientific-panel{padding:12px;border-radius:15px}
+ .sci-workspace{grid-template-columns:1fr;gap:8px}
+ .sci-fn-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .sci-special{grid-template-columns:2fr 2fr 1fr}
+ .sci-numbers{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .sci-special,.sci-fn-grid,.sci-numbers{gap:5px}
+ .sci-workspace button{min-height:42px;font-size:clamp(12px,3.5vw,16px);border-radius:8px}
+ .scientific-display{padding:10px}
+ #sciDisplay{font-size:26px;height:40px}
+}
+
 </style>
 </head>
 <body>
@@ -440,16 +472,9 @@ body.dark #studentSection .section-title{color:#f0bd79}
    <div class="scientific-panel">
     <div class="scientific-display"><div id="sciExpression"></div><input id="sciDisplay" value="0" readonly aria-label="Scientific calculator display"></div>
     <div class="sci-mode"><button id="degBtn" class="mode-active" onclick="setAngleMode('DEG')">DEG</button><button id="radBtn" onclick="setAngleMode('RAD')">RAD</button><span id="angleLabel">Degree mode</span></div>
-    <div class="sci-keys">
-     <button class="sci-fn" style="grid-column:span 2" onclick="sciFn('frac')">a/b</button><button class="sci-fn" style="grid-column:span 2" onclick="sciFn('logb')">logₐb</button><button class="sci-fn" onclick="sciInsert(',')">,</button>
-     <button class="sci-fn" onclick="sciFn('sin')">sin</button><button class="sci-fn" onclick="sciFn('cos')">cos</button><button class="sci-fn" onclick="sciFn('tan')">tan</button><button class="sci-fn" onclick="sciInsert('π')">π</button><button class="sci-fn" onclick="sciFn('sqrt')">√</button>
-     <button class="sci-fn" onclick="sciFn('asin')">sin⁻¹</button><button class="sci-fn" onclick="sciFn('acos')">cos⁻¹</button><button class="sci-fn" onclick="sciFn('atan')">tan⁻¹</button><button class="sci-fn" onclick="sciFn('log')">log</button><button class="sci-fn" onclick="sciFn('ln')">ln</button>
-     <button class="sci-fn" onclick="sciFn('sinh')">sinh</button><button class="sci-fn" onclick="sciFn('cosh')">cosh</button><button class="sci-fn" onclick="sciFn('tanh')">tanh</button><button class="sci-fn" onclick="sciInsert('^2')">x²</button><button class="sci-fn" onclick="sciInsert('^3')">x³</button>
-     <button class="" onclick="sciInsert('(')">(</button><button class="" onclick="sciInsert(')')">)</button><button class="" onclick="sciInsert('^')">xʸ</button><button class="" onclick="sciInsert('Ans')">Ans</button><button class="" onclick="sciDelete()">DEL</button>
-     <button class="" onclick="sciInsert('7')">7</button><button class="" onclick="sciInsert('8')">8</button><button class="" onclick="sciInsert('9')">9</button><button class="" onclick="sciInsert('÷')">÷</button><button class="sci-ac" onclick="sciClear()">AC</button>
-     <button class="" onclick="sciInsert('4')">4</button><button class="" onclick="sciInsert('5')">5</button><button class="" onclick="sciInsert('6')">6</button><button class="" onclick="sciInsert('×')">×</button><button class="" onclick="sciToggleFormat()">S⇔D</button>
-     <button class="" onclick="sciInsert('1')">1</button><button class="" onclick="sciInsert('2')">2</button><button class="" onclick="sciInsert('3')">3</button><button class="" onclick="sciInsert('-')">−</button><button class="" onclick="sciInsert('+')">+</button>
-     <button class="" onclick="sciInsert('0')">0</button><button class="" onclick="sciInsert('.')">.</button><button class="sci-equals" onclick="sciCalculate()">=</button>
+    <div class="sci-workspace">
+     <div class="sci-functions"><div class="sci-special"><button class="sci-fn" style="grid-column:span 2" onclick="sciFn('frac')">a/b</button><button class="sci-fn" style="grid-column:span 2" onclick="sciFn('logb')">logₐb</button><button class="sci-fn" onclick="sciInsert(',')">,</button></div><div class="sci-fn-grid"><button class="sci-fn" onclick="sciFn('sin')">sin</button><button class="sci-fn" onclick="sciFn('cos')">cos</button><button class="sci-fn" onclick="sciFn('tan')">tan</button><button class="sci-fn" onclick="sciInsert('π')">π</button><button class="sci-fn" onclick="sciFn('sqrt')">√</button><button class="sci-fn" onclick="sciFn('asin')">sin⁻¹</button><button class="sci-fn" onclick="sciFn('acos')">cos⁻¹</button><button class="sci-fn" onclick="sciFn('atan')">tan⁻¹</button><button class="sci-fn" onclick="sciFn('log')">log</button><button class="sci-fn" onclick="sciFn('ln')">ln</button><button class="sci-fn" onclick="sciFn('sinh')">sinh</button><button class="sci-fn" onclick="sciFn('cosh')">cosh</button><button class="sci-fn" onclick="sciFn('tanh')">tanh</button><button class="sci-fn" onclick="sciInsert('^2')">x²</button><button class="sci-fn" onclick="sciInsert('^3')">x³</button></div></div>
+     <div class="sci-numbers"><button class="" onclick="sciInsert('(')">(</button><button class="" onclick="sciInsert(')')">)</button><button class="" onclick="sciInsert('^')">xʸ</button><button class="" onclick="sciInsert('Ans')">Ans</button><button class="" onclick="sciDelete()">DEL</button><button class="" onclick="sciInsert('7')">7</button><button class="" onclick="sciInsert('8')">8</button><button class="" onclick="sciInsert('9')">9</button><button class="" onclick="sciInsert('÷')">÷</button><button class="sci-ac" onclick="sciClear()">AC</button><button class="" onclick="sciInsert('4')">4</button><button class="" onclick="sciInsert('5')">5</button><button class="" onclick="sciInsert('6')">6</button><button class="" onclick="sciInsert('×')">×</button><button class="" onclick="sciToggleFormat()">S⇔D</button><button class="" onclick="sciInsert('1')">1</button><button class="" onclick="sciInsert('2')">2</button><button class="" onclick="sciInsert('3')">3</button><button class="" onclick="sciInsert('-')">−</button><button class="" onclick="sciInsert('+')">+</button><button class="" onclick="sciInsert('0')">0</button><button class="" onclick="sciInsert('.')">.</button><button class="sci-equals" onclick="sciCalculate()">=</button></div>
     </div><p class="sci-help">DEG / RAD: choose angle mode before or after calculating. Missing closing brackets are added automatically on =. S⇔D: switch between fraction and decimal when available. For fractions use a/b: enter numerator, comma, denominator, then ). For log base: base, comma, number, then ). Supports nested brackets and division.</p>
    </div>
   </div>
