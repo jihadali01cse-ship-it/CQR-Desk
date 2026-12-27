@@ -1,5 +1,4 @@
- 
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -10,7 +9,7 @@
 <style>
 :root{
  --bg:#f4f6fc;--surface:#fff;--text:#172033;--muted:#68738a;
- --primary:#6558e8;--secondary:#8d68ed;--border:#e5e9f2;
+ --primary:#24476b;--secondary:#3e6f98;--border:#e5e9f2;
  --shadow:0 15px 45px rgba(30,40,80,.09);
 }
 body.dark{
@@ -32,7 +31,7 @@ button{cursor:pointer}
 .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px;letter-spacing:-.5px}
 .brand-icon{
  width:39px;height:39px;border-radius:13px;display:grid;place-items:center;
- color:white;background:linear-gradient(135deg,#6257e8,#a16be9);
+ color:white;background:linear-gradient(135deg,#24476b,#527da2);
  box-shadow:0 6px 15px #7665db55;font-size:20px
 }
 .theme-btn{
@@ -40,11 +39,11 @@ button{cursor:pointer}
  background:var(--bg);color:var(--text);font-size:19px
 }
 main{width:min(1120px,90%);margin:auto}
-.page{display:none;min-height:calc(100vh - 72px);padding:55px 0 75px}
+.page{display:none;min-height:calc(100vh - 72px);padding:34px 0 48px}
 .page.active{display:block}
 .hero{
- min-height:390px;display:flex;flex-direction:column;
- justify-content:center;align-items:center;text-align:center;padding:35px 10px 25px;
+ min-height:275px;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;text-align:center;padding:22px 10px 15px;
 }
 .eyebrow{
  color:var(--primary);font-weight:750;font-size:12px;letter-spacing:2.4px;
@@ -55,16 +54,16 @@ main{width:min(1120px,90%);margin:auto}
  font-weight:850;max-width:850px;
 }
 .gradient-text{
- background:linear-gradient(110deg,#6558e8,#a16be9,#438edb);
+ background:linear-gradient(110deg,#24476b,#527da2,#438edb);
  -webkit-background-clip:text;background-clip:text;color:transparent
 }
 .hero p{font-size:16px;color:var(--muted);margin-top:19px;line-height:1.7}
 .home-cards{
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:24px;max-width:760px;margin:25px auto 30px
+ gap:20px;max-width:760px;margin:12px auto 18px
 }
 .home-card{
- position:relative;overflow:hidden;min-height:190px;padding:27px;
+ position:relative;overflow:hidden;min-height:165px;padding:23px;
  border:1px solid #ffffffaa;border-radius:23px;
  background:linear-gradient(135deg,#ffffffd9,#ffffff80);
  box-shadow:var(--shadow);backdrop-filter:blur(15px);
@@ -74,20 +73,20 @@ body.dark .home-card{
  background:linear-gradient(135deg,#202d49,#182239);
  border-color:#ffffff16;color:#f1f3ff
 }
-.home-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px #6558e82a}
+.home-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px #24476b2a}
 .home-card:after{
  content:"";position:absolute;width:150px;height:150px;border-radius:50%;
- background:#8b78f01a;right:-45px;top:-55px
+ background:#527da21a;right:-45px;top:-55px
 }
 .card-icon{
  width:52px;height:52px;display:grid;place-items:center;border-radius:16px;
- background:linear-gradient(135deg,#6558e8,#a16be9);color:white;font-size:25px;
- margin-bottom:20px;box-shadow:0 8px 18px #6558e844
+ background:linear-gradient(135deg,#24476b,#527da2);color:white;font-size:25px;
+ margin-bottom:20px;box-shadow:0 8px 18px #24476b44
 }
 .home-card h2{font-size:20px;margin-bottom:8px}
 .home-card p{font-size:13px;color:var(--muted);line-height:1.6}
 .home-card .arrow{position:absolute;right:25px;bottom:25px;font-size:22px;color:var(--primary)}
-.home-note{text-align:center;color:var(--muted);font-size:12px;margin-top:35px}
+.home-note{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
 .page-heading{margin-bottom:28px}
 .back-btn{
  display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);
@@ -109,12 +108,12 @@ input,select,textarea{
  background:var(--bg);color:var(--text);border-radius:11px;outline:none;
  transition:.2s;min-width:0
 }
-input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #6558e81c}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #24476b1c}
 textarea{resize:vertical;min-height:85px}
 .primary-btn{
- border:0;background:linear-gradient(110deg,#6558e8,#9365e9);
+ border:0;background:linear-gradient(110deg,#24476b,#527da2);
  color:white;padding:12px 19px;border-radius:11px;font-weight:750;
- box-shadow:0 7px 17px #6558e833
+ box-shadow:0 7px 17px #24476b33
 }
 .primary-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .secondary-btn{
@@ -127,7 +126,7 @@ textarea{resize:vertical;min-height:85px}
  padding:11px 5px;border:1px solid var(--border);border-radius:11px;
  color:var(--muted);background:var(--bg);font-size:12px;font-weight:700
 }
-.type-btn.selected{background:#6558e814;border-color:var(--primary);color:var(--primary)}
+.type-btn.selected{background:#24476b14;border-color:var(--primary);color:var(--primary)}
 .qr-preview{
  min-height:330px;display:flex;flex-direction:column;align-items:center;
  justify-content:center;text-align:center
@@ -154,22 +153,56 @@ textarea{resize:vertical;min-height:85px}
 .calc-card button{width:100%;margin-top:9px;padding:10px;font-size:13px}
 .result{
  display:none;margin-top:11px;padding:10px;border-radius:10px;
- background:#6558e814;color:var(--primary);font-size:13px;font-weight:750;
+ background:#24476b14;color:var(--primary);font-size:13px;font-weight:750;
  overflow-wrap:anywhere
 }
 .calc-card.no-result{display:none}
 .empty-search{display:none;color:var(--muted);padding:25px 0;text-align:center}
+
+.calculator-home-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:900px;margin:18px auto}
+.calculator-home-cards .home-card{min-height:175px}
+.calc-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.calc-toolbar .back-btn{margin:0}
+.calc-menu{display:flex;gap:7px;flex-wrap:wrap}
+.calc-menu-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700}
+.calc-menu-btn:hover,.calc-menu-btn.active{background:var(--primary);color:white;border-color:var(--primary)}
+.calc-actions{display:flex;gap:8px;margin-top:9px}
+.calc-card .calc-actions button{width:auto;flex:1;margin:0}
+.calc-card .ac-btn{background:var(--bg);color:var(--text);border:1px solid var(--border);box-shadow:none;font-weight:800;max-width:64px}
+.calc-card .calc-actions .primary-btn{padding:10px}
+.scientific-panel{max-width:620px;margin:auto;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow)}
+.scientific-display{padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:13px;margin-bottom:12px}
+#sciExpression{min-height:20px;text-align:right;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+#sciDisplay{border:0;background:transparent;text-align:right;font-size:30px;font-weight:750;padding:6px 0 0;box-shadow:none}
+.sci-mode{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.sci-mode button{padding:7px 13px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-weight:700}
+.sci-mode button.mode-active{background:var(--primary);color:white}
+.sci-mode span{margin-left:auto;color:var(--muted);font-size:12px}
+.sci-keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sci-keys button{min-height:46px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-weight:700}
+.sci-keys button:hover{border-color:var(--primary);color:var(--primary)}
+.sci-keys button.sci-fn{background:color-mix(in srgb,var(--primary) 9%,var(--surface));color:var(--primary)}
+.sci-keys button.sci-ac{background:#a43c3c;color:#fff;border-color:#a43c3c}
+.sci-keys button.sci-equals{background:var(--primary);color:#fff;border-color:var(--primary)}
+.sci-help{font-size:11px;color:var(--muted);margin-top:13px;text-align:center}
+
 footer{
  text-align:center;padding:25px 10px;border-top:1px solid var(--border);
  color:var(--muted);font-size:12px
 }
 .hidden{display:none!important}
 @media(max-width:800px){
+ .calculator-home-cards{grid-template-columns:1fr 1fr}
+ .calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .qr-layout{grid-template-columns:1fr}
  .calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .page{padding-top:35px}
 }
 @media(max-width:540px){
+ .calculator-home-cards{grid-template-columns:1fr}
+ .calc-toolbar{align-items:stretch}
+ .calc-menu{width:100%}.calc-menu-btn{flex:1}
+ .sci-keys{gap:5px}.sci-keys button{min-height:42px;font-size:12px}
  .topbar{height:64px;padding:0 5%}
  .brand{font-size:19px}
  main{width:91%}
@@ -262,14 +295,23 @@ footer{
  <button class="back-btn" onclick="showPage('homePage')">← Back to Home</button>
  <div class="page-heading">
   <h1>Calculators</h1>
-  <p>Useful calculators for everyday needs and student life.</p>
+  <p>Choose a category to get started.</p>
  </div>
-
- <div class="calculator-search">
-  <span class="search-symbol">⌕</span>
-  <input id="calcSearch" type="search" placeholder="Search calculators..." oninput="filterCalculators()">
+ <div class="calculator-home-cards" id="calculatorHomeCards">
+  <button class="home-card" onclick="openCalcCategory('daily')"><div class="card-icon">▦</div><h2>Daily Calculators</h2><p>Useful calculators for everyday tasks.</p><span class="arrow">↗</span></button>
+  <button class="home-card" onclick="openCalcCategory('student')"><div class="card-icon">▤</div><h2>Student Calculators</h2><p>Tools for marks, grades and attendance.</p><span class="arrow">↗</span></button>
+  <button class="home-card" onclick="openCalcCategory('scientific')"><div class="card-icon">ƒx</div><h2>Scientific Calculator</h2><p>Advanced and trigonometric calculations.</p><span class="arrow">↗</span></button>
  </div>
-
+ <div id="calculatorWorkspace" class="hidden">
+  <div class="calc-toolbar">
+   <button class="back-btn" onclick="backCalcHome()">← All Calculators</button>
+   <div class="calc-menu"><button class="calc-menu-btn" onclick="openCalcCategory('daily')">Daily</button><button class="calc-menu-btn" onclick="openCalcCategory('student')">Student</button><button class="calc-menu-btn" onclick="openCalcCategory('scientific')">Scientific</button></div>
+  </div>
+  <div class="calculator-search">
+   <span class="search-symbol">⌕</span>
+   <input id="calcSearch" type="search" placeholder="Search calculators..." oninput="filterCalculators()">
+  </div>
+  <div id="dailySection">
  <h2 class="section-title">Daily Calculators</h2>
  <div class="calc-grid" id="dailyGrid">
 
@@ -277,7 +319,7 @@ footer{
    <h3>Percentage Calculator</h3><p class="desc">Find a percentage of a number.</p>
    <input id="p1" type="number" placeholder="Percentage (%)">
    <input id="p2" type="number" placeholder="Total number">
-   <button class="primary-btn" onclick="calculate('percentage')">Calculate</button>
+   <div class="calc-actions"><button class="primary-btn" onclick="calculate(\'percentage\')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
    <div class="result" id="r-percentage"></div>
   </div>
 
@@ -285,14 +327,14 @@ footer{
    <h3>Discount Calculator</h3><p class="desc">Calculate discount and final price.</p>
    <input id="d1" type="number" placeholder="Original price">
    <input id="d2" type="number" placeholder="Discount (%)">
-   <button class="primary-btn" onclick="calculate('discount')">Calculate</button>
+   <div class="calc-actions"><button class="primary-btn" onclick="calculate(\'discount\')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
    <div class="result" id="r-discount"></div>
   </div>
 
   <div class="calc-card" data-name="age">
    <h3>Age Calculator</h3><p class="desc">Calculate your age from date of birth.</p>
    <input id="a1" type="date" aria-label="Date of birth">
-   <button class="primary-btn" onclick="calculate('age')">Calculate</button>
+   <div class="calc-actions"><button class="primary-btn" onclick="calculate(\'age\')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
    <div class="result" id="r-age"></div>
   </div>
 
@@ -301,7 +343,7 @@ footer{
    <input id="g1" type="number" placeholder="Amount">
    <input id="g2" type="number" placeholder="GST rate (%) e.g. 18">
    <select id="g3"><option value="add">Add GST</option><option value="remove">Remove GST</option></select>
-   <button class="primary-btn" onclick="calculate('gst')">Calculate</button>
+   <div class="calc-actions"><button class="primary-btn" onclick="calculate(\'gst\')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
    <div class="result" id="r-gst"></div>
   </div>
 
@@ -309,11 +351,12 @@ footer{
    <h3>Expense Split</h3><p class="desc">Split a bill equally among people.</p>
    <input id="e1" type="number" placeholder="Total bill amount">
    <input id="e2" type="number" placeholder="Number of people">
-   <button class="primary-btn" onclick="calculate('expense')">Calculate</button>
+   <div class="calc-actions"><button class="primary-btn" onclick="calculate(\'expense\')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
    <div class="result" id="r-expense"></div>
   </div>
  </div>
-
+  </div>
+  <div id="studentSection" class="hidden">
  <h2 class="section-title">Student Calculators</h2>
  <div class="calc-grid" id="studentGrid">
 
@@ -323,7 +366,7 @@ footer{
    <input id="s1" placeholder="Example: 8, 9, 7, 8">
    <label class="field-label">Credits</label>
    <input id="s2" placeholder="Example: 4, 3, 3, 2">
-   <button class="primary-btn" onclick="calculate('sgpa')">Calculate SGPA</button>
+   <div class="calc-actions"><button class="primary-btn" onclick="calculate(\'sgpa\')">Calculate SGPA</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
    <div class="result" id="r-sgpa"></div>
   </div>
 
@@ -333,7 +376,7 @@ footer{
    <input id="c1" placeholder="Example: 7.5, 8, 8.2">
    <label class="field-label">Semester credits</label>
    <input id="c2" placeholder="Example: 20, 22, 21">
-   <button class="primary-btn" onclick="calculate('cgpa')">Calculate CGPA</button>
+   <div class="calc-actions"><button class="primary-btn" onclick="calculate(\'cgpa\')">Calculate CGPA</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
    <div class="result" id="r-cgpa"></div>
   </div>
 
@@ -341,7 +384,7 @@ footer{
    <h3>Attendance Calculator</h3><p class="desc">Find your attendance percentage.</p>
    <input id="at1" type="number" placeholder="Classes attended">
    <input id="at2" type="number" placeholder="Total classes">
-   <button class="primary-btn" onclick="calculate('attendance')">Calculate</button>
+   <div class="calc-actions"><button class="primary-btn" onclick="calculate(\'attendance\')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
    <div class="result" id="r-attendance"></div>
   </div>
 
@@ -349,11 +392,29 @@ footer{
    <h3>Marks Percentage</h3><p class="desc">Calculate your exam marks percentage.</p>
    <input id="m1" type="number" placeholder="Marks obtained">
    <input id="m2" type="number" placeholder="Total marks">
-   <button class="primary-btn" onclick="calculate('marks')">Calculate</button>
+   <div class="calc-actions"><button class="primary-btn" onclick="calculate(\'marks\')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
    <div class="result" id="r-marks"></div>
   </div>
  </div>
- <p class="empty-search" id="noResults">No calculators found. Try another search.</p>
+  </div>
+  <div id="scientificSection" class="hidden">
+   <h2 class="section-title">Scientific Calculator</h2>
+   <div class="scientific-panel">
+    <div class="scientific-display"><div id="sciExpression"></div><input id="sciDisplay" value="0" readonly aria-label="Scientific calculator display"></div>
+    <div class="sci-mode"><button id="degBtn" class="mode-active" onclick="setAngleMode('DEG')">DEG</button><button id="radBtn" onclick="setAngleMode('RAD')">RAD</button><span id="angleLabel">Degree mode</span></div>
+    <div class="sci-keys">
+     <button class="sci-fn" onclick="sciFn('sin')">sin</button><button class="sci-fn" onclick="sciFn('cos')">cos</button><button class="sci-fn" onclick="sciFn('tan')">tan</button><button class="sci-fn" onclick="sciFn('asin')">sin⁻¹</button><button class="sci-fn" onclick="sciFn('acos')">cos⁻¹</button>
+     <button class="sci-fn" onclick="sciFn('atan')">tan⁻¹</button><button class="sci-fn" onclick="sciFn('sinh')">sinh</button><button class="sci-fn" onclick="sciFn('cosh')">cosh</button><button class="sci-fn" onclick="sciFn('tanh')">tanh</button><button class="sci-fn" onclick="sciInsert('π')">π</button>
+     <button onclick="sciInsert('(')">(</button><button onclick="sciInsert(')')">)</button><button onclick="sciInsert('√(')">√</button><button onclick="sciInsert('^2')">x²</button><button onclick="sciInsert('^3')">x³</button><button onclick="sciInsert('^')">xʸ</button>
+     <button onclick="sciFn('log')">log</button><button onclick="sciFn('ln')">ln</button><button onclick="sciInsert('Ans')">Ans</button><button onclick="sciInsert('7')">7</button><button onclick="sciInsert('8')">8</button><button onclick="sciInsert('9')">9</button>
+     <button onclick="sciInsert('4')">4</button><button onclick="sciInsert('5')">5</button><button onclick="sciInsert('6')">6</button><button onclick="sciInsert('×')">×</button><button onclick="sciInsert('÷')">÷</button>
+     <button onclick="sciInsert('1')">1</button><button onclick="sciInsert('2')">2</button><button onclick="sciInsert('3')">3</button><button onclick="sciInsert('+')">+</button><button onclick="sciInsert('-')">−</button>
+     <button class="sci-ac" onclick="sciClear()">AC</button><button onclick="sciDelete()">DEL</button><button onclick="sciInsert('0')">0</button><button onclick="sciInsert('.')">.</button><button class="sci-equals" onclick="sciCalculate()">=</button>
+    </div><p class="sci-help">Supports brackets, powers, roots, logarithms and trigonometric functions.</p>
+   </div>
+  </div>
+  <p class="empty-search" id="noResults">No calculators found. Try another search.</p>
+ </div>
 </section>
 </main>
 
@@ -456,8 +517,15 @@ function downloadQR(){
  const canvas=qr.querySelector('canvas');
  const img=qr.querySelector('img');
  let url='';
- if(canvas)url=canvas.toDataURL('image/png');
- else if(img&&img.src)url=img.src;
+ if(canvas){
+  const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;
+  const ctx=out.getContext('2d');ctx.drawImage(canvas,0,0);
+  const size=Math.max(22,Math.round(out.width*.105)),cx=out.width/2,cy=out.height/2;
+  ctx.beginPath();ctx.arc(cx,cy,size/2+3,0,Math.PI*2);ctx.fillStyle='#ffffff';ctx.fill();
+  ctx.lineWidth=1.5;ctx.strokeStyle='#b9c5d2';ctx.stroke();
+  ctx.fillStyle='#24476b';ctx.font=`bold ${Math.round(size*.72)}px Arial`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('✦',cx,cy+1);
+  url=out.toDataURL('image/png');
+ }else if(img&&img.src)url=img.src;
  if(!url){document.getElementById('qrError').textContent='Generate a QR code first.';return}
  const a=document.createElement('a');
  a.href=url;a.download='CQR-Desk-QR.png';
@@ -559,18 +627,70 @@ function calculate(type){
  }
 }
 
+/* CALCULATOR CATEGORY NAVIGATION */
+function openCalcCategory(category){
+ document.getElementById('calculatorHomeCards').classList.add('hidden');
+ document.getElementById('calculatorWorkspace').classList.remove('hidden');
+ ['daily','student','scientific'].forEach(name=>document.getElementById(name+'Section').classList.toggle('hidden',name!==category));
+ document.querySelectorAll('.calc-menu-btn').forEach(btn=>btn.classList.toggle('active',btn.textContent.toLowerCase()===category));
+ const search=document.getElementById('calcSearch');search.value='';filterCalculators();
+ document.getElementById('noResults').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function backCalcHome(){
+ document.getElementById('calculatorWorkspace').classList.add('hidden');
+ document.getElementById('calculatorHomeCards').classList.remove('hidden');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function clearCalc(button){
+ const card=button.closest('.calc-card');
+ card.querySelectorAll('input,textarea').forEach(el=>{el.value='';});
+ card.querySelectorAll('select').forEach(el=>el.selectedIndex=0);
+ const result=card.querySelector('.result');if(result){result.textContent='';result.style.display='none';}
+}
+
+/* SCIENTIFIC CALCULATOR */
+let sciExpression='',sciAngleMode='DEG',sciLastAnswer=0;
+function sciRender(){document.getElementById('sciExpression').textContent=sciExpression;}
+function sciInsert(value){sciExpression+=value;sciRender();document.getElementById('sciDisplay').value=sciExpression||'0';}
+function sciFn(name){sciExpression+=name+'(';sciRender();document.getElementById('sciDisplay').value=sciExpression;}
+function sciClear(){sciExpression='';sciRender();document.getElementById('sciDisplay').value='0';}
+function sciDelete(){sciExpression=sciExpression.slice(0,-1);sciRender();document.getElementById('sciDisplay').value=sciExpression||'0';}
+function setAngleMode(mode){sciAngleMode=mode;document.getElementById('degBtn').classList.toggle('mode-active',mode==='DEG');document.getElementById('radBtn').classList.toggle('mode-active',mode==='RAD');document.getElementById('angleLabel').textContent=mode==='DEG'?'Degree mode':'Radian mode';}
+function sciCalculate(){
+ if(!sciExpression.trim())return;
+ try{
+  let e=sciExpression.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'Math.PI').replace(/Ans/g,'('+sciLastAnswer+')').replace(/\^/g,'**').replace(/√\(/g,'Math.sqrt(');
+  const toRad=x=>sciAngleMode==='DEG'?x*Math.PI/180:x;
+  const fromRad=x=>sciAngleMode==='DEG'?x*180/Math.PI:x;
+  e=e.replace(/asin\(/g,'fromRad(Math.asin(').replace(/acos\(/g,'fromRad(Math.acos(').replace(/atan\(/g,'fromRad(Math.atan(');
+  e=e.replace(/sin\(/g,'Math.sin(toRad(').replace(/cos\(/g,'Math.cos(toRad(').replace(/tan\(/g,'Math.tan(toRad(');
+  e=e.replace(/sinh\(/g,'Math.sinh(').replace(/cosh\(/g,'Math.cosh(').replace(/tanh\(/g,'Math.tanh(').replace(/log\(/g,'Math.log10(').replace(/ln\(/g,'Math.log(');
+  // Close the extra wrapper parenthesis inserted for angle conversion.
+  e=e.replace(/Math\.(sin|cos|tan)\(toRad\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g,'Math.$1(toRad($2))');
+  e=e.replace(/fromRad\(Math\.(asin|acos|atan)\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g,'fromRad(Math.$1($2))');
+  if(!/^[0-9+*/().,\sA-Za-z_*]+$/.test(e))throw Error('Invalid expression');
+  const value=Function('toRad','fromRad','return ('+e+')')(toRad,fromRad);
+  if(!Number.isFinite(value))throw Error('Math error');
+  sciLastAnswer=value;document.getElementById('sciDisplay').value=Number(value.toPrecision(12)).toString();
+  document.getElementById('sciExpression').textContent=sciExpression+' =';sciExpression=String(Number(value.toPrecision(12)));
+ }catch(err){document.getElementById('sciDisplay').value='Error';}
+}
+
 /* SEARCH CALCULATORS */
 function filterCalculators(){
  const query=document.getElementById('calcSearch').value.toLowerCase().trim();
  let count=0;
  document.querySelectorAll('.calc-card').forEach(card=>{
+  const parentSection=card.closest('#dailySection,#studentSection');
+  if(parentSection&&parentSection.classList.contains('hidden')){card.classList.add('no-result');return;}
   const match=card.dataset.name.toLowerCase().includes(query)||
    card.querySelector('h3').textContent.toLowerCase().includes(query);
   card.classList.toggle('no-result',!match);
   if(match)count++;
  });
  document.getElementById('noResults').style.display=count?'none':'block';
- document.querySelectorAll('.section-title').forEach(title=>{
+ document.querySelectorAll('#dailySection .section-title,#studentSection .section-title').forEach(title=>{
   const grid=title.nextElementSibling;
   const visible=grid.querySelectorAll('.calc-card:not(.no-result)').length;
   title.style.display=visible?'block':'none';
