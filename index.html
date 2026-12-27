@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<meta name="description" content="CQR Desk — Smart Tools. Smarter Solutions. Free QR generator and everyday and student calculators.">
+<title>CQR Desk — Smart Tools. Smarter Solutions.</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+:root{
+  --bg:#080d1b;
+  --surface:#111a2d;
+  --surface2:#17233a;
+  --text:#f4f7ff;
+  --muted:#9aa9c3;
+  --primary:#6d7cff;
+  --secondary:#29d6c5;
+  --border:rgba(255,255,255,.09);
+  --shadow:0 15px 45px rgba(0,0,0,.22);
+}
+body.light{
+  --bg:#f4f7fc;
+  --surface:#ffffff;
+  --surface2:#edf2fa;
+  --text:#17223a;
+  --muted:#63718a;
+  --primary:#5367e9;
+  --secondary:#079e91;
+  --border:rgba(20,35,65,.10);
+  --shadow:0 12px 35px rgba(30,50,90,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  line-height:1.6;
+  transition:.25s;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,92%);margin:auto}
+
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:100;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  min-height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+  width:43px;height:43px;border-radius:13px;
+  display:grid;place-items:center;
+  font-weight:900;font-size:21px;color:white;
+  background:linear-gradient(135deg,#6478ff,#21cdbd);
+  box-shadow:0 5px 20px #5367e944;
+}
+.brand-name{font-size:21px;font-weight:850;letter-spacing:-.6px}
+.brand-name span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:27px}
+.nav-links a{font-size:14px;color:var(--muted);font-weight:600}
+.nav-links a:hover{color:var(--primary)}
+.theme-btn,.menu-btn{
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--text);padding:9px 13px;border-radius:11px;
+}
+.menu-btn{display:none}
+
+/* HERO */
+.hero{
+  padding:85px 0 65px;text-align:center;
+  background:
+  radial-gradient(ellipse at 50% 0%,#5267ff20,transparent 65%);
+}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 14px;border:1px solid var(--border);
+  background:var(--surface);border-radius:30px;
+  color:var(--secondary);font-size:12px;font-weight:750;
+}
+.hero h1{
+  font-size:clamp(38px,6vw,68px);
+  line-height:1.12;letter-spacing:-2.5px;
+  margin:22px 0 17px;
+}
+.gradient{
+  background:linear-gradient(100deg,#8190ff,#31d8c4);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);max-width:600px;margin:0 auto 27px}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{
+  border:0;border-radius:11px;padding:12px 19px;
+  font-weight:750;transition:.2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(110deg,#6478ff,#5367e9);color:white}
+.btn-secondary{background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.hero-stats{
+  display:flex;justify-content:center;gap:42px;
+  margin-top:42px;flex-wrap:wrap;
+}
+.stat strong{display:block;font-size:21px}
+.stat span{color:var(--muted);font-size:12px}
+
+/* COMMON */
+.section{padding:55px 0}
+.section-heading{text-align:center;margin-bottom:30px}
+.eyebrow{color:var(--secondary);font-size:12px;font-weight:800;letter-spacing:1.5px}
+.section-heading h2{font-size:clamp(27px,4vw,36px);margin:7px 0}
+.section-heading p{color:var(--muted);font-size:14px}
+.panel{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:19px;padding:25px;box-shadow:var(--shadow);
+}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.tool-card{
+  padding:22px;border-radius:16px;background:var(--surface);
+  border:1px solid var(--border);transition:.2s;
+}
+.tool-card:hover{transform:translateY(-4px);border-color:var(--primary)}
+.tool-icon{
+  width:44px;height:44px;border-radius:13px;
+  display:grid;place-items:center;background:var(--surface2);
+  font-size:22px;margin-bottom:13px;
+}
+.tool-card h3{font-size:16px;margin-bottom:5px}
+.tool-card p{font-size:13px;color:var(--muted)}
+.card-link{display:inline-block;color:var(--primary);font-size:13px;font-weight:750;margin-top:13px}
+.search-wrap{max-width:540px;margin:0 auto 27px;position:relative}
+.search-wrap input{
+  width:100%;padding:14px 18px 14px 45px;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text);border-radius:13px;outline:none;
+}
+.search-wrap input:focus,.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--primary);
+}
+.search-icon{position:absolute;left:16px;top:11px;font-size:19px;color:var(--muted)}
+.tool-card.hidden{display:none}
+
+/* FORMS */
+.field{margin-bottom:15px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.field input,.field select,.field textarea{
+  width:100%;padding:11px 13px;border:1px solid var(--border);
+  border-radius:10px;background:var(--surface2);color:var(--text);
+  outline:none;
+}
+.field textarea{resize:vertical;min-height:90px}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.result{
+  padding:14px;background:var(--surface2);border:1px solid var(--border);
+  border-radius:11px;margin-top:15px;min-height:48px;
+  overflow-wrap:anywhere;
+}
+.result strong{color:var(--secondary);font-size:20px}
+.qr-layout{display:grid;grid-template-columns:1fr 260px;gap:25px}
+.qr-preview{
+  background:white;color:#17223a;border-radius:15px;
+  padding:18px;text-align:center;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;min-height:250px;
+}
+#qrcode{min-height:160px;display:grid;place-items:center}
+#qrcode img,#qrcode canvas{max-width:100%;height:auto}
+.qr-preview p{font-size:12px;color:#63718a;margin-top:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:19px}
+.tab{
+  border:1px solid var(--border);background:var(--surface2);
+  color:var(--muted);padding:8px 13px;border-radius:9px;font-size:12px;font-weight:700;
+}
+.tab.active{background:var(--primary);color:white;border-color:var(--primary)}
+.calc-box{max-width:680px;margin:auto}
+.calc-result{font-size:14px;color:var(--muted)}
+.calc-result strong{font-size:25px;color:var(--secondary);display:block;margin-top:4px}
+.notice{font-size:12px;color:var(--muted);margin-top:12px}
+.empty-message{text-align:center;color:var(--muted);padding:25px;display:none}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:32px 0;margin-top:45px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{font-size:12px;color:var(--muted)}
+footer a{color:var(--primary);font-size:13px}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+ .tool-grid{grid-template-columns:repeat(2,1fr)}
+ .qr-layout{grid-template-columns:1fr}
+ .qr-preview{min-height:220px}
+}
+@media(max-width:650px){
+ .nav-links{
+  display:none;position:absolute;top:76px;left:0;right:0;
+  padding:20px;background:var(--surface);border-bottom:1px solid var(--border);
+  flex-direction:column;align-items:flex-start;
+ }
+ .nav-links.open{display:flex}
+ .menu-btn{display:block}
+ .hero{padding:60px 0 45px}
+ .hero-stats{gap:22px}
+ .tool-grid{grid-template-columns:1fr}
+ .panel{padding:17px}
+ .form-row{grid-template-columns:1fr}
+ .section{padding:40px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="#home" class="brand">
+   <div class="logo">C</div>
+   <div class="brand-name">CQR <span>Desk</span></div>
+  </a>
+
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Home</a>
+   <a href="#qr">QR Generator</a>
+   <a href="#daily">Daily Calculators</a>
+   <a href="#student">Student Calculators</a>
+  </nav>
+
+  <div style="display:flex;gap:8px">
+   <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☀️</button>
+   <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container">
+  <div class="badge">✦ YOUR EVERYDAY DIGITAL WORKSPACE</div>
+  <h1>Smart Tools.<br><span class="gradient">Smarter Solutions.</span></h1>
+  <p>Make everyday tasks easier with simple, fast and useful online tools — all in one place.</p>
+  <div class="hero-actions">
+   <a href="#qr" class="btn btn-primary">Explore Tools →</a>
+   <a href="#student" class="btn btn-secondary">Student Calculators</a>
+  </div>
+  <div class="hero-stats">
+   <div class="stat"><strong>06+</strong><span>QR Types</span></div>
+   <div class="stat"><strong>05+</strong><span>Daily Calculators</span></div>
+   <div class="stat"><strong>04+</strong><span>Student Calculators</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="qr">
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">CREATE & SHARE</div>
+   <h2>QR Code Generator</h2>
+   <p>Generate QR codes for links, messages and useful information.</p>
+  </div>
+
+  <div class="panel qr-layout">
+   <div>
+    <div class="tabs" id="qrTabs">
+     <button class="tab active" data-type="text">Text</button>
+     <button class="tab" data-type="url">Website</button>
+     <button class="tab" data-type="wifi">Wi-Fi</button>
+     <button class="tab" data-type="whatsapp">WhatsApp</button>
+     <button class="tab" data-type="upi">UPI</button>
+     <button class="tab" data-type="email">Email</button>
+    </div>
+
+    <div id="qrFields"></div>
+    <button class="btn btn-primary" id="generateQR">Generate QR Code →</button>
+    <p class="notice">Your information is processed in your browser. Avoid putting confidential information into public QR codes.</p>
+   </div>
+
+   <div class="qr-preview">
+    <div id="qrcode"><span style="color:#63718a;font-size:13px">Your QR code will appear here</span></div>
+    <p>CQR Desk · QR Preview</p>
+    <button class="btn btn-primary" id="downloadQR" style="margin-top:15px" disabled>Download PNG</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="daily">
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">EVERYDAY ESSENTIALS</div>
+   <h2>Daily Calculators</h2>
+   <p>Quick calculations for your everyday needs.</p>
+  </div>
+  <div class="search-wrap">
+   <span class="search-icon">⌕</span>
+   <input type="search" id="dailySearch" placeholder="Search daily calculators...">
+  </div>
+  <div class="tool-grid" id="dailyGrid">
+   <article class="tool-card" data-search="percentage percent">
+    <div class="tool-icon">％</div><h3>Percentage Calculator</h3>
+    <p>Calculate percentage of any number.</p>
+    <a class="card-link" href="#calculator" data-calc="percentage">Open Calculator →</a>
+   </article>
+   <article class="tool-card" data-search="discount sale price">
+    <div class="tool-icon">🏷️</div><h3>Discount Calculator</h3>
+    <p>Find discount amount and final price.</p>
+    <a class="card-link" href="#calculator" data-calc="discount">Open Calculator →</a>
+   </article>
+   <article class="tool-card" data-search="age birthday date">
+    <div class="tool-icon">🎂</div><h3>Age Calculator</h3>
+    <p>Calculate your age from date of birth.</p>
+    <a class="card-link" href="#calculator" data-calc="age">Open Calculator →</a>
+   </article>
+   <article class="tool-card" data-search="gst tax">
+    <div class="tool-icon">🧾</div><h3>GST Calculator</h3>
+    <p>Calculate GST amount and total price.</p>
+    <a class="card-link" href="#calculator" data-calc="gst">Open Calculator →</a>
+   </article>
+   <article class="tool-card" data-search="expense split bill share">
+    <div class="tool-icon">🤝</div><h3>Expense Splitter</h3>
+    <p>Split a bill equally among people.</p>
+    <a class="card-link" href="#calculator" data-calc="split">Open Calculator →</a>
+   </article>
+  </div>
+  <p class="empty-message" id="dailyEmpty">No matching calculator found.</p>
+ </div>
+</section>
+
+<section class="section" id="student">
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">BUILT FOR LEARNERS</div>
+   <h2>Student Calculators</h2>
+   <p>Useful academic calculators to make student life easier.</p>
+  </div>
+  <div class="search-wrap">
+   <span class="search-icon">⌕</span>
+   <input type="search" id="studentSearch" placeholder="Search student calculators...">
+  </div>
+  <div class="tool-grid" id="studentGrid">
+   <article class="tool-card" data-search="sgpa semester grade point">
+    <div class="tool-icon">🎓</div><h3>SGPA Calculator</h3>
+    <p>Calculate semester grade point average.</p>
+    <a class="card-link" href="#calculator" data-calc="sgpa">Open Calculator →</a>
+   </article>
+   <article class="tool-card" data-search="cgpa cumulative grade point">
+    <div class="tool-icon">📊</div><h3>CGPA Calculator</h3>
+    <p>Calculate CGPA from semester results.</p>
+    <a class="card-link" href="#calculator" data-calc="cgpa">Open Calculator →</a>
+   </article>
+   <article class="tool-card" data-search="attendance percentage class">
+    <div class="tool-icon">📅</div><h3>Attendance Calculator</h3>
+    <p>Calculate attendance percentage.</p>
+    <a class="card-link" href="#calculator" data-calc="attendance">Open Calculator →</a>
+   </article>
+   <article class="tool-card" data-search="marks percentage exam result">
+    <div class="tool-icon">📝</div><h3>Marks Percentage</h3>
+    <p>Calculate your examination percentage.</p>
+    <a class="card-link" href="#calculator" data-calc="marks">Open Calculator →</a>
+   </article>
+  </div>
+  <p class="empty-message" id="studentEmpty">No matching calculator found.</p>
+ </div>
+</section>
+
+<section class="section" id="calculator">
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">QUICK CALCULATION</div>
+   <h2 id="calcTitle">Calculator</h2>
+   <p id="calcDescription">Choose a calculator above to get started.</p>
+  </div>
+  <div class="panel calc-box">
+   <div id="calcFields">
+    <p style="color:var(--muted);text-align:center">Select any calculator to begin.</p>
+   </div>
+   <div id="calcOutput" class="result" style="display:none" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-inner">
+  <div>
+   <div class="brand-name">CQR <span>Desk</span></div>
+   <p>Smart Tools. Smarter Solutions.</p>
+  </div>
+  <div>
+   <p>Simple tools for everyday life and learning.</p>
+   <p style="margin-top:7px">© <span id="year"></span> CQR Desk. All rights reserved.</p>
+  </div>
+ </div>
+</footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+$("year").textContent = new Date().getFullYear();
+
+/* THEME */
+$("themeBtn").addEventListener("click",()=>{
+ document.body.classList.toggle("light");
+ const light=document.body.classList.contains("light");
+ $("themeBtn").textContent=light?"🌙":"☀️";
+ try{localStorage.setItem("cqr-theme",light?"light":"dark")}catch(e){}
+});
+try{
+ if(localStorage.getItem("cqr-theme")==="light"){
+  document.body.classList.add("light");
+  $("themeBtn").textContent="🌙";
+ }
+}catch(e){}
+
+$("menuBtn").addEventListener("click",()=>$("navLinks").classList.toggle("open"));
+document.querySelectorAll(".nav-links a").forEach(a=>{
+ a.addEventListener("click",()=>$("navLinks").classList.remove("open"));
+});
+
+/* SEARCH */
+function setupSearch(inputId,gridId,emptyId){
+ $(inputId).addEventListener("input",()=>{
+  const q=$(inputId).value.trim().toLowerCase();
+  let count=0;
+  $(gridId).querySelectorAll(".tool-card").forEach(card=>{
+   const match=(card.innerText+" "+card.dataset.search).toLowerCase().includes(q);
+   card.classList.toggle("hidden",!match);
+   if(match)count++;
+  });
+  $(emptyId).style.display=count?"none":"block";
+ });
+}
+setupSearch("dailySearch","dailyGrid","dailyEmpty");
+setupSearch("studentSearch","studentGrid","studentEmpty");
+
+/* QR GENERATOR */
+let qrType="text";
+const qrFieldHTML={
+ text:`<div class="field"><label>Your Text</label><textarea id="qrText" placeholder="Enter your text here..."></textarea></div>`,
+ url:`<div class="field"><label>Website URL</label><input id="qrUrl" type="url" placeholder="https://example.com"></div>`,
+ wifi:`<div class="field"><label>Wi-Fi Name (SSID)</label><input id="wifiName" placeholder="Wi-Fi name"></div>
+ <div class="field"><label>Password</label><input id="wifiPass" type="text" placeholder="Wi-Fi password"></div>
+ <div class="field"><label>Security</label><select id="wifiSecurity"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">No password</option></select></div>`,
+ whatsapp:`<div class="field"><label>Phone Number (with country code)</label><input id="waPhone" placeholder="919876543210" inputmode="numeric"></div>
+ <div class="field"><label>Message</label><textarea id="waMessage" placeholder="Hello!"></textarea></div>`,
+ upi:`<div class="field"><label>UPI ID</label><input id="upiId" placeholder="name@bank"></div>
+ <div class="field"><label>Payee Name</label><input id="upiName" placeholder="Your name"></div>
+ <div class="field"><label>Amount (optional)</label><input id="upiAmount" type="number" min="0" step="0.01" placeholder="100"></div>`,
+ email:`<div class="field"><label>Email Address</label><input id="emailTo" type="email" placeholder="name@example.com"></div>
+ <div class="field"><label>Subject</label><input id="emailSubject" placeholder="Subject"></div>
+ <div class="field"><label>Message</label><textarea id="emailMessage" placeholder="Your message"></textarea></div>`
+};
+
+function showQRFields(){
+ $("qrFields").innerHTML=qrFieldHTML[qrType];
+ document.querySelectorAll("#qrTabs .tab").forEach(b=>b.classList.toggle("active",b.dataset.type===qrType));
+}
+$("qrTabs").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-type]");
+ if(!b)return;
+ qrType=b.dataset.type;showQRFields();
+});
+showQRFields();
+
+function getQRData(){
+ const val=id=>$(id)?.value.trim()||"";
+ if(qrType==="text")return val("qrText");
+ if(qrType==="url"){
+  let u=val("qrUrl");
+  if(!/^https?:\/\//i.test(u))u="https://"+u;
+  try{const parsed=new URL(u);if(!parsed.hostname.includes("."))throw Error();return parsed.href}
+  catch(e){throw Error("Please enter a valid website URL.")}
+ }
+ if(qrType==="wifi"){
+  const name=val("wifiName"),pass=val("wifiPass"),security=val("wifiSecurity");
+  if(!name)throw Error("Enter your Wi-Fi name.");
+  if(security!=="nopass"&&!pass)throw Error("Enter your Wi-Fi password.");
+  const esc=s=>s.replace(/([\\;,":])/g,"\\$1");
+  return `WIFI:T:${security};S:${esc(name)};P:${security==="nopass"?"":esc(pass)};;`;
+ }
+ if(qrType==="whatsapp"){
+  let phone=val("waPhone").replace(/[^\d]/g,"");
+  if(phone.length<8||phone.length>15)throw Error("Enter a valid phone number with country code.");
+  return "https://wa.me/"+phone+"?text="+encodeURIComponent(val("waMessage"));
+ }
+ if(qrType==="upi"){
+  const id=val("upiId"),name=val("upiName"),amount=val("upiAmount");
+  if(!/^[\w.-]+@[\w.-]+$/.test(id))throw Error("Enter a valid UPI ID.");
+  if(amount&&(!Number.isFinite(Number(amount))||Number(amount)<=0))throw Error("Enter a valid amount.");
+  return "upi://pay?pa="+encodeURIComponent(id)+"&pn="+encodeURIComponent(name)+(amount?"&am="+encodeURIComponent(amount):"")+"&cu=INR";
+ }
+ if(qrType==="email"){
+  const to=val("emailTo");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to))throw Error("Enter a valid email address.");
+  return "mailto:"+to+"?subject="+encodeURIComponent(val("emailSubject"))+"&body="+encodeURIComponent(val("emailMessage"));
+ }
+}
+$("generateQR").addEventListener("click",()=>{
+ try{
+  if(typeof QRCode==="undefined")throw Error("QR library could not load. Check your internet connection.");
+  const data=getQRData();
+  if(!data)throw Error("Please enter the required information.");
+  $("qrcode").innerHTML="";
+  new QRCode($("qrcode"),{text:data,width:190,height:190,colorDark:"#101828",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+  $("downloadQR").disabled=false;
+ }catch(e){alert(e.message)}
+});
+$("downloadQR").addEventListener("click",()=>{
+ const canvas=$("qrcode").querySelector("canvas");
+ const img=$("qrcode").querySelector("img");
+ let url=canvas?canvas.toDataURL("image/png"):img?.src;
+ if(!url){alert("Generate a QR code first.");return}
+ const a=document.createElement("a");
+ a.href=url;a.download="CQR-Desk-QR.png";a.click();
+});
+
+/* CALCULATORS */
+const calcConfigs={
+ percentage:{
+  title:"Percentage Calculator",desc:"Find a percentage of a number.",
+  html:`<div class="form-row"><div class="field"><label>Percentage (%)</label><input id="a" type="number" placeholder="e.g. 20"></div><div class="field"><label>Number</label><input id="b" type="number" placeholder="e.g. 500"></div></div>`,
+  run:()=>{const p=num("a"),n=num("b");return `${p}% of ${n} = ${fmt(p*n/100)}`}
+ },
+ discount:{
+  title:"Discount Calculator",desc:"Calculate the discount and final price.",
+  html:`<div class="form-row"><div class="field"><label>Original Price (₹)</label><input id="a" type="number" min="0" placeholder="1000"></div><div class="field"><label>Discount (%)</label><input id="b" type="number" min="0" max="100" placeholder="20"></div></div>`,
+  run:()=>{const p=num("a"),d=num("b");if(p<0||d<0||d>100)throw Error("Enter a valid price and discount between 0 and 100.");return `Discount: ₹${fmt(p*d/100)}<br>Final Price: ₹${fmt(p*(1-d/100))}`}
+ },
+ age:{
+  title:"Age Calculator",desc:"Calculate your age from your date of birth.",
+  html:`<div class="field"><label>Date of Birth</label><input id="a" type="date"></div>`,
+  run:()=>{const v=$("a").value;if(!v)throw Error("Select your date of birth.");const d=new Date(v+"T00:00:00"),today=new Date();if(isNaN(d)||d>today)throw Error("Enter a valid date in the past.");let y=today.getFullYear()-d.getFullYear(),m=today.getMonth()-d.getMonth(),day=today.getDate()-d.getDate();if(day<0){m--;day+=new Date(today.getFullYear(),today.getMonth(),0).getDate()}if(m<0){y--;m+=12}return `Your age: ${y} years, ${m} months, ${day} days`}
+ },
+ gst:{
+  title:"GST Calculator",desc:"Calculate GST and the total amount.",
+  html:`<div class="form-row"><div class="field"><label>Amount (₹)</label><input id="a" type="number" min="0" placeholder="1000"></div><div class="field"><label>GST Rate</label><select id="b"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select></div></div>
+  <div class="field"><label>Calculation Type</label><select id="c"><option value="add">Add GST to amount</option><option value="remove">Remove GST from inclusive amount</option></select></div>`,
+  run:()=>{const a=num("a"),r=num("b");if(a<0)throw Error("Amount cannot be negative.");if($("c").value==="add"){let g=a*r/100;return `GST: ₹${fmt(g)}<br>Total Amount: ₹${fmt(a+g)}`}let base=a/(1+r/100);return `Base Amount: ₹${fmt(base)}<br>GST Included: ₹${fmt(a-base)}`}
+ },
+ split:{
+  title:"Expense Splitter",desc:"Split an expense equally among people.",
+  html:`<div class="form-row"><div class="field"><label>Total Bill (₹)</label><input id="a" type="number" min="0" placeholder="1500"></div><div class="field"><label>Number of People</label><input id="b" type="number" min="1" step="1" placeholder="3"></div></div>`,
+  run:()=>{const a=num("a"),b=num("b");if(a<0||b<1||!Number.isInteger(b))throw Error("Enter a valid bill and whole number of people.");return `Each person pays: ₹${fmt(a/b)}`}
+ },
+ sgpa:{
+  title:"SGPA Calculator",desc:"Enter subject credits and grade points to calculate SGPA.",
+  html:`<div class="notice">SGPA = Sum of (Credit × Grade Point) ÷ Total Credits</div><div id="sgpaRows"></div><button type="button" class="btn btn-secondary" id="addSubject">+ Add Subject</button>`,
+  setup:addSubjectRows,
+  run:()=>weightedRows("sgpaRows")
+ },
+ cgpa:{
+  title:"CGPA Calculator",desc:"Enter semester credits and SGPA for a weighted CGPA.",
+  html:`<div class="notice">CGPA = Sum of (Semester Credit × SGPA) ÷ Total Credits</div><div id="cgpaRows"></div><button type="button" class="btn btn-secondary" id="addSemester">+ Add Semester</button>`,
+  setup:addSemesterRows,
+  run:()=>weightedRows("cgpaRows")
+ },
+ attendance:{
+  title:"Attendance Calculator",desc:"Calculate your attendance percentage.",
+  html:`<div class="form-row"><div class="field"><label>Classes Attended</label><input id="a" type="number" min="0" step="1" placeholder="40"></div><div class="field"><label>Total Classes</label><input id="b" type="number" min="1" step="1" placeholder="50"></div></div>`,
+  run:()=>{const a=num("a"),b=num("b");if(a<0||b<1||!Number.isInteger(a)||!Number.isInteger(b)||a>b)throw Error("Enter valid class counts. Attended cannot exceed total.");return `Attendance: ${fmt(a/b*100)}%`}
+ },
+ marks:{
+  title:"Marks Percentage Calculator",desc:"Calculate your marks percentage.",
+  html:`<div class="form-row"><div class="field"><label>Marks Obtained</label><input id="a" type="number" min="0" placeholder="450"></div><div class="field"><label>Total Marks</label><input id="b" type="number" min="1" placeholder="500"></div></div>`,
+  run:()=>{const a=num("a"),b=num("b");if(a<0||b<=0||a>b)throw Error("Enter valid marks. Obtained marks cannot exceed total marks.");return `Your Percentage: ${fmt(a/b*100)}%`}
+ }
+};
+
+function num(id){
+ const el=$(id),v=el?.value.trim();
+ if(v===""||!Number.isFinite(Number(v)))throw Error("Please fill in all required fields with valid numbers.");
+ return Number(v);
+}
+function fmt(n){return Number(n.toFixed(2)).toLocaleString("en-IN",{maximumFractionDigits:2})}
+
+function addSubjectRows(){
+ const box=$("sgpaRows");
+ const add=()=>{const row=document.createElement("div");row.className="form-row subject-row";row.innerHTML=`<div class="field"><label>Credit</label><input class="credit" type="number" min="0.01" step="any" placeholder="4"></div><div class="field"><label>Grade Point</label><input class="grade" type="number" min="0" max="10" step="any" placeholder="9"></div>`;box.appendChild(row)};
+ add();add();
+ $("addSubject").onclick=()=>{if(box.children.length>=20)return alert("Maximum 20 subjects.");add()};
+}
+function addSemesterRows(){
+ const box=$("cgpaRows");
+ const add=()=>{const row=document.createElement("div");row.className="form-row subject-row";row.innerHTML=`<div class="field"><label>Semester Credits</label><input class="credit" type="number" min="0.01" step="any" placeholder="20"></div><div class="field"><label>Semester SGPA</label><input class="grade" type="number" min="0" max="10" step="any" placeholder="8.5"></div>`;box.appendChild(row)};
+ add();add();
+ $("addSemester").onclick=()=>{if(box.children.length>=20)return alert("Maximum 20 semesters.");add()};
+}
+function weightedRows(id){
+ const rows=[...$(id).querySelectorAll(".subject-row")];
+ let credits=0,points=0;
+ rows.forEach(row=>{
+  const c=row.querySelector(".credit").value.trim(),g=row.querySelector(".grade").value.trim();
+  if(c===""||g==="")throw Error("Fill in every credit and grade point field.");
+  const credit=Number(c),grade=Number(g);
+  if(!Number.isFinite(credit)||!Number.isFinite(grade)||credit<=0||grade<0||grade>10)throw Error("Credits must be positive and grade points must be between 0 and 10.");
+  credits+=credit;points+=credit*grade;
+ });
+ if(!credits)throw Error("Enter at least one valid subject.");
+ return `Your result: ${fmt(points/credits)}<br>Total Credits: ${fmt(credits)}`;
+}
+
+function loadCalculator(name){
+ const c=calcConfigs[name];if(!c)return;
+ $("calcTitle").textContent=c.title;
+ $("calcDescription").textContent=c.desc;
+ $("calcFields").innerHTML=c.html+
+ `<button class="btn btn-primary" id="calculateBtn" style="margin-top:5px">Calculate Result →</button>`;
+ $("calcOutput").style.display="none";
+ if(c.setup)c.setup();
+ $("calculateBtn").onclick=()=>{
+  try{
+   const result=c.run();
+   $("calcOutput").innerHTML=`<div class="calc-result">Calculation Result<strong>${result}</strong></div>`;
+   $("calcOutput").style.display="block";
+  }catch(e){
+   $("calcOutput").textContent=e.message;
+   $("calcOutput").style.display="block";
+  }
+ };
+}
+document.addEventListener("click",e=>{
+ const link=e.target.closest("[data-calc]");
+ if(!link)return;
+ e.preventDefault();
+ loadCalculator(link.dataset.calc);
+ $("calculator").scrollIntoView({behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>
