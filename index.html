@@ -287,6 +287,17 @@ body.dark #studentSection .section-title{color:#f0bd79}
  #sciDisplay{font-size:26px;height:40px}
 }
 
+
+/* Compact QR tiles and tactile controls */
+.qr-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,116px));gap:12px;margin:18px 0 4px}
+.qr-types .type-btn{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;border:1px solid #8298ad66;border-radius:13px;background:var(--surface);color:var(--text);font-size:13px;box-shadow:0 3px 0 #758da344,0 5px 12px #203c5712}
+.qr-types svg{width:25px;height:25px;color:#507b9e}
+.sci-workspace button,.qr-types .type-btn{transition:transform .12s,box-shadow .12s,border-color .12s;box-shadow:0 3px 0 #73869b55,0 4px 8px #243d5215}
+.sci-workspace button:active,.qr-types .type-btn:active{transform:translateY(2px);box-shadow:inset 0 2px 5px #263b5540;border-color:#7897b4}
+.sci-workspace button:focus-visible,.qr-types .type-btn:focus-visible{outline:2px solid #7194b4;outline-offset:2px}
+.sci-workspace .sci-fn{background:color-mix(in srgb,#557b9c 13%,var(--surface));border-color:#8199b066}
+@media(max-width:600px){.qr-types{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.qr-types .type-btn{max-width:116px}.sci-workspace button{min-height:40px}}
+
 </style>
 </head>
 <body>
@@ -329,18 +340,22 @@ body.dark #studentSection .section-title{color:#f0bd79}
   <h1>QR Code Generator</h1>
   <p>Generate your QR code in a few simple steps.</p>
  </div>
+ <div id="qrChooser" class="panel">
+  <h2>Choose QR Type</h2><p class="panel-sub">Select a type to create your QR code.</p>
+  <div class="qr-types">
+   <button class="type-btn" data-type="text" onclick="openQRType('text')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M12 5v15M8 20h8"/></svg><span>Text</span></button>
+   <button class="type-btn" data-type="url" onclick="openQRType('url')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></svg><span>Website</span></button>
+   <button class="type-btn" data-type="wifi" onclick="openQRType('wifi')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8 16a6 6 0 0 1 8 0"/><circle cx="12" cy="20" r="1"/></svg><span>Wi-Fi</span></button>
+   <button class="type-btn" data-type="whatsapp" onclick="openQRType('whatsapp')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l2-5a8 8 0 1 1 4 4z"/><path d="M9 8q-2 3 5 7l2-2-3-2-1 1-2-2 1-1z"/></svg><span>WhatsApp</span></button>
+   <button class="type-btn" data-type="upi" onclick="openQRType('upi')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>UPI</span></button>
+   <button class="type-btn" data-type="email" onclick="openQRType('email')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg><span>Email</span></button>
+  </div>
+ </div>
+ <div id="qrGenerator" class="hidden">
+ <button class="back-btn" onclick="backQRTypes()">← QR Types</button>
  <div class="qr-layout">
   <div class="panel">
-   <h2>Choose QR Type</h2>
-   <p class="panel-sub">Select what you want to convert into a QR code.</p>
-   <div class="qr-types">
-    <button class="type-btn selected" data-type="text" onclick="setQRType('text',this)">Text</button>
-    <button class="type-btn" data-type="url" onclick="setQRType('url',this)">Website</button>
-    <button class="type-btn" data-type="wifi" onclick="setQRType('wifi',this)">Wi-Fi</button>
-    <button class="type-btn" data-type="whatsapp" onclick="setQRType('whatsapp',this)">WhatsApp</button>
-    <button class="type-btn" data-type="upi" onclick="setQRType('upi',this)">UPI</button>
-    <button class="type-btn" data-type="email" onclick="setQRType('email',this)">Email</button>
-   </div>
+   <h2 id="qrTypeTitle">QR Generator</h2>
    <div id="qrFields"></div>
    <button class="primary-btn" style="width:100%;margin-top:20px" onclick="generateQR()">Generate QR Code</button>
    <p id="qrError" style="color:#e05252;font-size:13px;margin-top:12px"></p>
@@ -357,6 +372,7 @@ body.dark #studentSection .section-title{color:#f0bd79}
     <button class="secondary-btn" onclick="clearQR()">Clear</button>
    </div>
   </div>
+ </div>
  </div>
 </section>
 
@@ -490,6 +506,7 @@ body.dark #studentSection .section-title{color:#f0bd79}
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
+ if(id==='qrPage')backQRTypes();
  window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -510,6 +527,20 @@ try{
 /* QR GENERATOR */
 let currentQRType='text';
 let lastQRData='';
+function openQRType(type){
+ const button=document.querySelector('.type-btn[data-type="'+type+'"]');
+ if(!button)return;
+ setQRType(type,button);
+ document.getElementById('qrTypeTitle').textContent=button.textContent.trim()+' QR Generator';
+ document.getElementById('qrChooser').classList.add('hidden');
+ document.getElementById('qrGenerator').classList.remove('hidden');
+ window.scrollTo(0,0);
+}
+function backQRTypes(){
+ document.getElementById('qrGenerator').classList.add('hidden');
+ document.getElementById('qrChooser').classList.remove('hidden');
+ window.scrollTo(0,0);
+}
 function setQRType(type,button){
  currentQRType=type;
  document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('selected'));
@@ -797,7 +828,7 @@ function sciCalculate(){
   document.getElementById('sciDisplay').value=sciFormat(value,false);
  }catch(e){document.getElementById('sciDisplay').value='Math Error';}
 }
-function sciToggleFormat(){if(sciDone&&sciResult!==null){sciDecimal=!sciDecimal;document.getElementById('sciDisplay').value=sciFormat(sciResult,sciDecimal);}}
+function sciToggleFormat(){if(!sciDone){sciCalculate();return;}if(sciResult!==null){sciDecimal=!sciDecimal;document.getElementById('sciDisplay').value=sciFormat(sciResult,sciDecimal);}}
 
 /* SEARCH CALCULATORS */
 function filterCalculators(){
