@@ -623,13 +623,7 @@ function getCqrClient(){
  return cqrClient;
 }
 function uploadFields(accept){
- return `<p class="panel-sub">Create a public link for your file, then make a QR code. Sign in or create an account first. Maximum file size: 20 MB.</p>
- <label class="field-label">Email</label><input id="uploadEmail" type="email" autocomplete="email" placeholder="Your email address">
- <label class="field-label">Password</label><input id="uploadPassword" type="password" autocomplete="current-password" placeholder="Password">
- <div class="qr-actions" style="justify-content:flex-start">
-  <button class="secondary-btn" type="button" onclick="uploadSignIn()">Sign in</button>
-  <button class="secondary-btn" type="button" onclick="uploadSignUp()">Create account</button>
- </div>
+ return `<p class="panel-sub">Choose a Photo, Music or Video file. CQR Desk will upload it and create a shareable link automatically. No Gmail or password required. Maximum file size: 20 MB.</p>
  <label class="field-label">Choose file</label><input id="uploadFile" type="file" accept="${accept}" onchange="resetMediaSelection()">
  <button class="primary-btn" type="button" style="width:100%;margin-top:14px" onclick="uploadMedia()">Upload & Create Link</button>
  <p id="uploadStatus" role="status" style="font-size:13px;margin-top:12px;color:var(--muted)"></p>
@@ -640,27 +634,7 @@ function uploadStatus(message){const el=document.getElementById('uploadStatus');
 function resetMediaSelection(){
  uploadAttempt++;uploadedURL='';
  const link=document.getElementById('uploadedLink');if(link)link.value='';
- clearQR();uploadStatus('Upload the selected file to create a link.');
-}
-async function uploadSignIn(){
- try{
-  const email=document.getElementById('uploadEmail').value.trim();
-  const password=document.getElementById('uploadPassword').value;
-  if(!email||!password)throw Error('Enter your email and password.');
-  const {error}=await getCqrClient().auth.signInWithPassword({email,password});
-  if(error)throw error;
-  uploadStatus('Signed in successfully. Now choose a file and upload it.');
- }catch(e){uploadStatus(e.message||'Sign in failed.');}
-}
-async function uploadSignUp(){
- try{
-  const email=document.getElementById('uploadEmail').value.trim();
-  const password=document.getElementById('uploadPassword').value;
-  if(!email||password.length<6)throw Error('Enter a valid email and a password of at least 6 characters.');
-  const {data,error}=await getCqrClient().auth.signUp({email,password});
-  if(error)throw error;
-  uploadStatus(data.session?'Account created and signed in.':'Account created. Check your email to confirm, then sign in.');
- }catch(e){uploadStatus(e.message||'Account creation failed.');}
+ clearQR();uploadStatus('Selected file ready. Press Upload & Create Link.');
 }
 async function uploadMedia(){
  const type=currentQRType,attempt=++uploadAttempt;
@@ -673,18 +647,16 @@ async function uploadMedia(){
   if(!prefix||!file.type.startsWith(prefix))throw Error('Choose a valid '+type+' file.');
   if(file.size>20*1024*1024)throw Error('File is larger than 20 MB. Choose a smaller file.');
   const client=getCqrClient();
-  const {data:{user},error:authError}=await client.auth.getUser();
-  if(authError||!user)throw Error('Please sign in before uploading.');
-  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
-  const path=user.id+'/'+crypto.randomUUID()+'-'+safeName;
-  uploadStatus('Uploading file...');
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_').slice(-100);
+  const path='public/'+crypto.randomUUID()+'-'+safeName;
+  uploadStatus('Uploading file... Please wait.');
   const {error}=await client.storage.from(CQR_BUCKET).upload(path,file,{contentType:file.type,upsert:false});
   if(error)throw error;
   const {data}=client.storage.from(CQR_BUCKET).getPublicUrl(path);
   if(attempt!==uploadAttempt||currentQRType!==type||!link?.isConnected)return;
   uploadedURL=data.publicUrl;link.value=uploadedURL;
-  uploadStatus('Upload complete! Your link is ready. Press Generate QR Code.');
- }catch(e){uploadStatus(e.message||'Upload failed.');}
+  uploadStatus('Upload complete! Your link is ready. Now press Generate QR Code.');
+ }catch(e){uploadStatus(e.message||'Upload failed. Check the Supabase bucket and upload policy.');}
 }
 async function copyMediaLink(){
  if(!uploadedURL){uploadStatus('Upload a file first.');return;}
