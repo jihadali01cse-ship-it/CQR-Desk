@@ -319,7 +319,7 @@ footer{
    <h3>Percentage Calculator</h3><p class="desc">Find a percentage of a number.</p>
    <input id="p1" type="number" placeholder="Percentage (%)">
    <input id="p2" type="number" placeholder="Total number">
-   <div class="calc-actions"><button class="primary-btn" onclick="calculate(\'percentage\')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
+   <div class="calc-actions"><button class="primary-btn" onclick="calculate('percentage')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
    <div class="result" id="r-percentage"></div>
   </div>
 
@@ -327,14 +327,14 @@ footer{
    <h3>Discount Calculator</h3><p class="desc">Calculate discount and final price.</p>
    <input id="d1" type="number" placeholder="Original price">
    <input id="d2" type="number" placeholder="Discount (%)">
-   <div class="calc-actions"><button class="primary-btn" onclick="calculate(\'discount\')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
+   <div class="calc-actions"><button class="primary-btn" onclick="calculate('discount')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
    <div class="result" id="r-discount"></div>
   </div>
 
   <div class="calc-card" data-name="age">
    <h3>Age Calculator</h3><p class="desc">Calculate your age from date of birth.</p>
    <input id="a1" type="date" aria-label="Date of birth">
-   <div class="calc-actions"><button class="primary-btn" onclick="calculate(\'age\')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
+   <div class="calc-actions"><button class="primary-btn" onclick="calculate('age')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
    <div class="result" id="r-age"></div>
   </div>
 
@@ -343,7 +343,7 @@ footer{
    <input id="g1" type="number" placeholder="Amount">
    <input id="g2" type="number" placeholder="GST rate (%) e.g. 18">
    <select id="g3"><option value="add">Add GST</option><option value="remove">Remove GST</option></select>
-   <div class="calc-actions"><button class="primary-btn" onclick="calculate(\'gst\')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
+   <div class="calc-actions"><button class="primary-btn" onclick="calculate('gst')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
    <div class="result" id="r-gst"></div>
   </div>
 
@@ -351,7 +351,7 @@ footer{
    <h3>Expense Split</h3><p class="desc">Split a bill equally among people.</p>
    <input id="e1" type="number" placeholder="Total bill amount">
    <input id="e2" type="number" placeholder="Number of people">
-   <div class="calc-actions"><button class="primary-btn" onclick="calculate(\'expense\')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
+   <div class="calc-actions"><button class="primary-btn" onclick="calculate('expense')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
    <div class="result" id="r-expense"></div>
   </div>
  </div>
@@ -366,7 +366,7 @@ footer{
    <input id="s1" placeholder="Example: 8, 9, 7, 8">
    <label class="field-label">Credits</label>
    <input id="s2" placeholder="Example: 4, 3, 3, 2">
-   <div class="calc-actions"><button class="primary-btn" onclick="calculate(\'sgpa\')">Calculate SGPA</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
+   <div class="calc-actions"><button class="primary-btn" onclick="calculate('sgpa')">Calculate SGPA</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
    <div class="result" id="r-sgpa"></div>
   </div>
 
@@ -376,7 +376,7 @@ footer{
    <input id="c1" placeholder="Example: 7.5, 8, 8.2">
    <label class="field-label">Semester credits</label>
    <input id="c2" placeholder="Example: 20, 22, 21">
-   <div class="calc-actions"><button class="primary-btn" onclick="calculate(\'cgpa\')">Calculate CGPA</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
+   <div class="calc-actions"><button class="primary-btn" onclick="calculate('cgpa')">Calculate CGPA</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
    <div class="result" id="r-cgpa"></div>
   </div>
 
@@ -384,7 +384,7 @@ footer{
    <h3>Attendance Calculator</h3><p class="desc">Find your attendance percentage.</p>
    <input id="at1" type="number" placeholder="Classes attended">
    <input id="at2" type="number" placeholder="Total classes">
-   <div class="calc-actions"><button class="primary-btn" onclick="calculate(\'attendance\')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
+   <div class="calc-actions"><button class="primary-btn" onclick="calculate('attendance')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
    <div class="result" id="r-attendance"></div>
   </div>
 
@@ -392,7 +392,7 @@ footer{
    <h3>Marks Percentage</h3><p class="desc">Calculate your exam marks percentage.</p>
    <input id="m1" type="number" placeholder="Marks obtained">
    <input id="m2" type="number" placeholder="Total marks">
-   <div class="calc-actions"><button class="primary-btn" onclick="calculate(\'marks\')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
+   <div class="calc-actions"><button class="primary-btn" onclick="calculate('marks')">Calculate</button><button class="ac-btn" onclick="clearCalc(this)">AC</button></div>
    <div class="result" id="r-marks"></div>
   </div>
  </div>
@@ -403,14 +403,15 @@ footer{
     <div class="scientific-display"><div id="sciExpression"></div><input id="sciDisplay" value="0" readonly aria-label="Scientific calculator display"></div>
     <div class="sci-mode"><button id="degBtn" class="mode-active" onclick="setAngleMode('DEG')">DEG</button><button id="radBtn" onclick="setAngleMode('RAD')">RAD</button><span id="angleLabel">Degree mode</span></div>
     <div class="sci-keys">
-     <button class="sci-fn" onclick="sciFn('sin')">sin</button><button class="sci-fn" onclick="sciFn('cos')">cos</button><button class="sci-fn" onclick="sciFn('tan')">tan</button><button class="sci-fn" onclick="sciFn('asin')">sin⁻¹</button><button class="sci-fn" onclick="sciFn('acos')">cos⁻¹</button>
-     <button class="sci-fn" onclick="sciFn('atan')">tan⁻¹</button><button class="sci-fn" onclick="sciFn('sinh')">sinh</button><button class="sci-fn" onclick="sciFn('cosh')">cosh</button><button class="sci-fn" onclick="sciFn('tanh')">tanh</button><button class="sci-fn" onclick="sciInsert('π')">π</button>
-     <button onclick="sciInsert('(')">(</button><button onclick="sciInsert(')')">)</button><button onclick="sciInsert('√(')">√</button><button onclick="sciInsert('^2')">x²</button><button onclick="sciInsert('^3')">x³</button><button onclick="sciInsert('^')">xʸ</button>
-     <button onclick="sciFn('log')">log</button><button onclick="sciFn('ln')">ln</button><button onclick="sciInsert('Ans')">Ans</button><button onclick="sciInsert('7')">7</button><button onclick="sciInsert('8')">8</button><button onclick="sciInsert('9')">9</button>
-     <button onclick="sciInsert('4')">4</button><button onclick="sciInsert('5')">5</button><button onclick="sciInsert('6')">6</button><button onclick="sciInsert('×')">×</button><button onclick="sciInsert('÷')">÷</button>
-     <button onclick="sciInsert('1')">1</button><button onclick="sciInsert('2')">2</button><button onclick="sciInsert('3')">3</button><button onclick="sciInsert('+')">+</button><button onclick="sciInsert('-')">−</button>
-     <button class="sci-ac" onclick="sciClear()">AC</button><button onclick="sciDelete()">DEL</button><button onclick="sciInsert('0')">0</button><button onclick="sciInsert('.')">.</button><button class="sci-equals" onclick="sciCalculate()">=</button>
-    </div><p class="sci-help">Supports brackets, powers, roots, logarithms and trigonometric functions.</p>
+     <button class="sci-fn" onclick="sciFn('sin')">sin</button><button class="sci-fn" onclick="sciFn('cos')">cos</button><button class="sci-fn" onclick="sciFn('tan')">tan</button><button class="sci-fn" onclick="sciInsert('π')">π</button><button class="sci-fn" onclick="sciFn('sqrt')">√</button>
+     <button class="sci-fn" onclick="sciFn('asin')">sin⁻¹</button><button class="sci-fn" onclick="sciFn('acos')">cos⁻¹</button><button class="sci-fn" onclick="sciFn('atan')">tan⁻¹</button><button class="sci-fn" onclick="sciFn('log')">log</button><button class="sci-fn" onclick="sciFn('ln')">ln</button>
+     <button class="sci-fn" onclick="sciFn('sinh')">sinh</button><button class="sci-fn" onclick="sciFn('cosh')">cosh</button><button class="sci-fn" onclick="sciFn('tanh')">tanh</button><button class="sci-fn" onclick="sciInsert('^2')">x²</button><button class="sci-fn" onclick="sciInsert('^3')">x³</button>
+     <button class="" onclick="sciInsert('(')">(</button><button class="" onclick="sciInsert(')')">)</button><button class="" onclick="sciInsert('^')">xʸ</button><button class="" onclick="sciInsert('Ans')">Ans</button><button class="" onclick="sciDelete()">DEL</button>
+     <button class="" onclick="sciInsert('7')">7</button><button class="" onclick="sciInsert('8')">8</button><button class="" onclick="sciInsert('9')">9</button><button class="" onclick="sciInsert('÷')">÷</button><button class="sci-ac" onclick="sciClear()">AC</button>
+     <button class="" onclick="sciInsert('4')">4</button><button class="" onclick="sciInsert('5')">5</button><button class="" onclick="sciInsert('6')">6</button><button class="" onclick="sciInsert('×')">×</button><button class="" onclick="sciToggleFormat()">S⇔D</button>
+     <button class="" onclick="sciInsert('1')">1</button><button class="" onclick="sciInsert('2')">2</button><button class="" onclick="sciInsert('3')">3</button><button class="" onclick="sciInsert('-')">−</button><button class="" onclick="sciInsert('+')">+</button>
+     <button class="" onclick="sciInsert('0')">0</button><button class="" onclick="sciInsert('.')">.</button><button class="sci-equals" onclick="sciCalculate()">=</button>
+    </div><p class="sci-help">S⇔D: switch between fraction and decimal when available. Supports brackets, powers, roots and trigonometric functions.</p>
    </div>
   </div>
   <p class="empty-search" id="noResults">No calculators found. Try another search.</p>
@@ -508,27 +509,34 @@ function generateQR(){
  document.getElementById('qrPlaceholder').classList.add('hidden');
  try{
   new QRCode(qr,{text:data,width:220,height:220,colorDark:'#111827',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+  addQRLogo(qr);
   lastQRData=data;
   document.getElementById('qrActions').classList.remove('hidden');
  }catch(e){errorBox.textContent='Could not generate QR code. Please try again.'}
 }
+function addQRLogo(qr){
+ const original=qr.querySelector('canvas');
+ if(!original) throw Error('QR canvas unavailable');
+ const out=document.createElement('canvas');
+ out.width=original.width;out.height=original.height;
+ const ctx=out.getContext('2d');ctx.drawImage(original,0,0);
+ const cx=out.width/2,cy=out.height/2,r=out.width*0.052;
+ ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
+ ctx.lineWidth=1.3;ctx.strokeStyle='#aebdce';ctx.stroke();
+ // Draw a small four-point star, independent of installed fonts.
+ const star=r*.66;ctx.beginPath();
+ for(let i=0;i<8;i++){
+  const angle=-Math.PI/2+i*Math.PI/4,rad=i%2===0?star:star*.30;
+  const x=cx+Math.cos(angle)*rad,y=cy+Math.sin(angle)*rad;
+  if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+ }
+ ctx.closePath();ctx.fillStyle='#163c68';ctx.fill();
+ qr.replaceChildren(out);
+}
 function downloadQR(){
- const qr=document.getElementById('qrcode');
- const canvas=qr.querySelector('canvas');
- const img=qr.querySelector('img');
- let url='';
- if(canvas){
-  const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;
-  const ctx=out.getContext('2d');ctx.drawImage(canvas,0,0);
-  const size=Math.max(22,Math.round(out.width*.105)),cx=out.width/2,cy=out.height/2;
-  ctx.beginPath();ctx.arc(cx,cy,size/2+3,0,Math.PI*2);ctx.fillStyle='#ffffff';ctx.fill();
-  ctx.lineWidth=1.5;ctx.strokeStyle='#b9c5d2';ctx.stroke();
-  ctx.fillStyle='#24476b';ctx.font=`bold ${Math.round(size*.72)}px Arial`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('✦',cx,cy+1);
-  url=out.toDataURL('image/png');
- }else if(img&&img.src)url=img.src;
- if(!url){document.getElementById('qrError').textContent='Generate a QR code first.';return}
- const a=document.createElement('a');
- a.href=url;a.download='CQR-Desk-QR.png';
+ const canvas=document.querySelector('#qrcode canvas');
+ if(!canvas){document.getElementById('qrError').textContent='Generate a QR code first.';return;}
+ const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='CQR-Desk-QR.png';
  document.body.appendChild(a);a.click();a.remove();
 }
 function clearQR(){
@@ -545,8 +553,8 @@ function showResult(id,message){
  el.style.display='block';el.textContent=message;
 }
 function numbers(id1,id2){
- const a=Number(document.getElementById(id1).value);
- const b=Number(document.getElementById(id2).value);
+ const rawA=document.getElementById(id1).value.trim(),rawB=document.getElementById(id2).value.trim();
+ const a=rawA===''?NaN:Number(rawA),b=rawB===''?NaN:Number(rawB);
  return [a,b];
 }
 function validPair(a,b){
@@ -555,7 +563,7 @@ function validPair(a,b){
 function listNumbers(id){
  const raw=document.getElementById(id).value.trim();
  if(!raw)return null;
- const arr=raw.split(',').map(x=>Number(x.trim()));
+ const arr=raw.split(',').map(x=>x.trim()===''?NaN:Number(x.trim()));
  return arr.length&&arr.every(x=>Number.isFinite(x)&&x>=0)?arr:null;
 }
 function calculate(type){
@@ -650,32 +658,69 @@ function clearCalc(button){
 }
 
 /* SCIENTIFIC CALCULATOR */
-let sciExpression='',sciAngleMode='DEG',sciLastAnswer=0;
-function sciRender(){document.getElementById('sciExpression').textContent=sciExpression;}
-function sciInsert(value){sciExpression+=value;sciRender();document.getElementById('sciDisplay').value=sciExpression||'0';}
-function sciFn(name){sciExpression+=name+'(';sciRender();document.getElementById('sciDisplay').value=sciExpression;}
-function sciClear(){sciExpression='';sciRender();document.getElementById('sciDisplay').value='0';}
-function sciDelete(){sciExpression=sciExpression.slice(0,-1);sciRender();document.getElementById('sciDisplay').value=sciExpression||'0';}
-function setAngleMode(mode){sciAngleMode=mode;document.getElementById('degBtn').classList.toggle('mode-active',mode==='DEG');document.getElementById('radBtn').classList.toggle('mode-active',mode==='RAD');document.getElementById('angleLabel').textContent=mode==='DEG'?'Degree mode':'Radian mode';}
-function sciCalculate(){
- if(!sciExpression.trim())return;
- try{
-  let e=sciExpression.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'Math.PI').replace(/Ans/g,'('+sciLastAnswer+')').replace(/\^/g,'**').replace(/√\(/g,'Math.sqrt(');
-  const toRad=x=>sciAngleMode==='DEG'?x*Math.PI/180:x;
-  const fromRad=x=>sciAngleMode==='DEG'?x*180/Math.PI:x;
-  e=e.replace(/asin\(/g,'fromRad(Math.asin(').replace(/acos\(/g,'fromRad(Math.acos(').replace(/atan\(/g,'fromRad(Math.atan(');
-  e=e.replace(/sin\(/g,'Math.sin(toRad(').replace(/cos\(/g,'Math.cos(toRad(').replace(/tan\(/g,'Math.tan(toRad(');
-  e=e.replace(/sinh\(/g,'Math.sinh(').replace(/cosh\(/g,'Math.cosh(').replace(/tanh\(/g,'Math.tanh(').replace(/log\(/g,'Math.log10(').replace(/ln\(/g,'Math.log(');
-  // Close the extra wrapper parenthesis inserted for angle conversion.
-  e=e.replace(/Math\.(sin|cos|tan)\(toRad\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g,'Math.$1(toRad($2))');
-  e=e.replace(/fromRad\(Math\.(asin|acos|atan)\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g,'fromRad(Math.$1($2))');
-  if(!/^[0-9+*/().,\sA-Za-z_*]+$/.test(e))throw Error('Invalid expression');
-  const value=Function('toRad','fromRad','return ('+e+')')(toRad,fromRad);
-  if(!Number.isFinite(value))throw Error('Math error');
-  sciLastAnswer=value;document.getElementById('sciDisplay').value=Number(value.toPrecision(12)).toString();
-  document.getElementById('sciExpression').textContent=sciExpression+' =';sciExpression=String(Number(value.toPrecision(12)));
- }catch(err){document.getElementById('sciDisplay').value='Error';}
+let sciExpression='',sciAngleMode='DEG',sciLastAnswer=0,sciDone=false,sciDecimal=false,sciResult=null;
+function sciRender(){document.getElementById('sciExpression').textContent=sciExpression;document.getElementById('sciDisplay').value=sciExpression||'0';}
+function sciInsert(value){
+ if(sciDone){sciExpression=/^[+\-×÷^]/.test(value)?String(sciLastAnswer):'';sciDone=false;}
+ sciExpression+=value;sciRender();
 }
+function sciFn(name){sciInsert(name+'(');}
+function sciClear(){sciExpression='';sciDone=false;sciResult=null;sciRender();}
+function sciDelete(){if(sciDone){sciClear();return;}sciExpression=sciExpression.slice(0,-1);sciRender();}
+function setAngleMode(mode){sciAngleMode=mode;document.getElementById('degBtn').classList.toggle('mode-active',mode==='DEG');document.getElementById('radBtn').classList.toggle('mode-active',mode==='RAD');document.getElementById('angleLabel').textContent=mode==='DEG'?'Degree mode':'Radian mode';}
+// Recursive expression parser: supports nested functions, parentheses and powers.
+function sciEvaluate(expression){
+ const tokens=expression.match(/(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?|[a-z]+|π|[()+\-×÷^]/g)||[];
+ if(tokens.join('')!==expression)throw Error('Invalid input');
+ let i=0;const peek=()=>tokens[i],take=()=>tokens[i++];
+ const rad=x=>sciAngleMode==='DEG'?x*Math.PI/180:x;
+ const deg=x=>sciAngleMode==='DEG'?x*180/Math.PI:x;
+ const trig=(fn,x)=>{
+  const a=rad(x);
+  if(fn==='tan'&&Math.abs(Math.cos(a))<1e-14)throw Error('Undefined');
+  const v=Math[fn](a);return Math.abs(v)<1e-15?0:v;
+ };
+ const f={sin:x=>trig('sin',x),cos:x=>trig('cos',x),tan:x=>trig('tan',x),
+ asin:x=>deg(Math.asin(x)),acos:x=>deg(Math.acos(x)),atan:x=>deg(Math.atan(x)),
+ sinh:x=>Math.sinh(x),cosh:x=>Math.cosh(x),tanh:x=>Math.tanh(x),
+ sqrt:x=>Math.sqrt(x),log:x=>Math.log10(x),ln:x=>Math.log(x)};
+ function primary(){
+  const t=take();
+  if(t==='('){const x=sum();if(take()!==')')throw Error();return x;}
+  if(t==='π')return Math.PI;if(t==='ans')return sciLastAnswer;
+  if(Object.prototype.hasOwnProperty.call(f,t)){
+   if(take()!=='(')throw Error();const x=sum();if(take()!==')')throw Error();return f[t](x);
+  }
+  if(t!==undefined&&/^(?:\d|\.)/.test(t))return Number(t);
+  throw Error();
+ }
+ function power(){let x=primary();if(peek()==='^'){take();x=Math.pow(x,unary());}return x;}
+ function unary(){if(peek()==='+'){take();return unary();}if(peek()==='-'){take();return -unary();}return power();}
+ function product(){let x=unary();while(peek()==='×'||peek()==='÷'){const op=take(),y=unary();x=op==='×'?x*y:x/y;}return x;}
+ function sum(){let x=product();while(peek()==='+'||peek()==='-'){const op=take(),y=product();x=op==='+'?x+y:x-y;}return x;}
+ const result=sum();if(i!==tokens.length||!Number.isFinite(result))throw Error('Math error');return result;
+}
+function sciFormat(value,decimal){
+ const v=Number(value.toPrecision(12));
+ if(!decimal&&!Number.isInteger(v)){
+  for(let d=2;d<=1000;d++){
+   const n=Math.round(v*d);
+   if(Math.abs(v-n/d)<1e-12*Math.max(1,Math.abs(v)))return n+'/'+d;
+  }
+ }
+ return String(v);
+}
+function sciCalculate(){
+ if(!sciExpression||sciDone)return;
+ try{
+  // Tokenize Ans as a single constant without altering its numeric value.
+  const value=sciEvaluate(sciExpression.replace(/Ans/g,'ans'));
+  sciLastAnswer=value;sciResult=value;sciDone=true;sciDecimal=false;
+  document.getElementById('sciExpression').textContent=sciExpression+' =';
+  document.getElementById('sciDisplay').value=sciFormat(value,false);
+ }catch(e){document.getElementById('sciDisplay').value='Math Error';}
+}
+function sciToggleFormat(){if(sciDone&&sciResult!==null){sciDecimal=!sciDecimal;document.getElementById('sciDisplay').value=sciFormat(sciResult,sciDecimal);}}
 
 /* SEARCH CALCULATORS */
 function filterCalculators(){
