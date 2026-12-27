@@ -298,6 +298,25 @@ body.dark #studentSection .section-title{color:#f0bd79}
 .sci-workspace .sci-fn{background:color-mix(in srgb,#557b9c 13%,var(--surface));border-color:#8199b066}
 @media(max-width:600px){.qr-types{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.qr-types .type-btn{max-width:116px}.sci-workspace button{min-height:40px}}
 
+
+ /* QR type tiles: soft edge lighting, larger on desktop */
+ .qr-types{grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:18px;max-width:920px}
+ .qr-types .type-btn{aspect-ratio:1;max-width:160px;border:1px solid #8fa9bf80;border-radius:16px;
+ background:var(--surface);box-shadow:0 0 0 2px #65b7ec12,0 0 13px #65b7ec24,0 4px 0 #73869b40;
+ font-size:15px;gap:12px}
+ .qr-types .type-btn svg{width:30px;height:30px}
+ .qr-types .type-btn:hover,.qr-types .type-btn:focus-visible{border-color:#64a8d4;box-shadow:0 0 0 2px #65b7ec25,0 0 16px #65b7ec38,0 4px 0 #73869b40}
+ .qr-types .type-btn:active{transform:translateY(2px);box-shadow:inset 0 2px 5px #263b5530,0 0 8px #65b7ec25}
+ @media(max-width:600px){
+ .qr-types{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .qr-types .type-btn{max-width:116px;font-size:13px;gap:8px;border-radius:12px}
+ .qr-types .type-btn svg{width:24px;height:24px}
+ }
+ @media(min-width:900px){
+ .qr-types{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:20px}
+ .qr-types .type-btn{max-width:180px;font-size:16px}
+ .qr-types .type-btn svg{width:34px;height:34px}
+ }
 </style>
 </head>
 <body>
@@ -349,7 +368,10 @@ body.dark #studentSection .section-title{color:#f0bd79}
    <button class="type-btn" data-type="whatsapp" onclick="openQRType('whatsapp')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l2-5a8 8 0 1 1 4 4z"/><path d="M9 8q-2 3 5 7l2-2-3-2-1 1-2-2 1-1z"/></svg><span>WhatsApp</span></button>
    <button class="type-btn" data-type="upi" onclick="openQRType('upi')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>UPI</span></button>
    <button class="type-btn" data-type="email" onclick="openQRType('email')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg><span>Email</span></button>
-  </div>
+<button class="type-btn" data-type="photo" onclick="openQRType('photo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="2"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg><span>Photo</span></button>
+   <button class="type-btn" data-type="music" onclick="openQRType('music')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></svg><span>Music</span></button>
+   <button class="type-btn" data-type="video" onclick="openQRType('video')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 6 3-6 3z"/></svg><span>Video</span></button>
+     </div>
  </div>
  <div id="qrGenerator" class="hidden">
  <button class="back-btn" onclick="backQRTypes()">← QR Types</button>
@@ -551,7 +573,11 @@ function setQRType(type,button){
 }
 function renderQRFields(){
  const box=document.getElementById('qrFields');
+ const mediaField = label => `<label class="field-label">${label} link</label><input id="qMedia" type="url" placeholder="https://..."><p class="panel-sub">Paste a publicly accessible link. The QR opens this link when scanned.</p>`;
  const fields={
+  photo:mediaField('Photo'),
+  music:mediaField('Music'),
+  video:mediaField('Video'),
   text:`<label class="field-label">Your text</label><textarea id="qText" placeholder="Enter your text here..."></textarea>`,
   url:`<label class="field-label">Website URL</label><input id="qUrl" placeholder="https://example.com">`,
   wifi:`<label class="field-label">Wi-Fi name (SSID)</label><input id="qSSID" placeholder="Wi-Fi network name"><label class="field-label">Password</label><input id="qPass" placeholder="Wi-Fi password"><label class="field-label">Security</label><select id="qSecurity"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">No password</option></select>`,
@@ -595,6 +621,14 @@ function generateQR(){
   const email=val('qEmail');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))error='Please enter a valid email address.';
   else data=`mailto:${email}?subject=${encodeURIComponent(val('qSubject'))}&body=${encodeURIComponent(val('qBody'))}`;
+ }
+ if(['photo','music','video'].includes(currentQRType)){
+  const link=val('qMedia');
+  try{
+   const u=new URL(link);
+   if(!['https:','http:'].includes(u.protocol))throw new Error();
+   data=u.href;
+  }catch(e){error='Enter a valid public link starting with https:// or http://.'}
  }
  const errorBox=document.getElementById('qrError');
  if(error){errorBox.textContent=error;return}
