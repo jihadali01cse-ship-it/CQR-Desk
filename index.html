@@ -121,6 +121,8 @@ textarea{resize:vertical;min-height:85px}
  border:1px solid var(--border);background:var(--bg);color:var(--text);
  padding:11px 16px;border-radius:11px;font-weight:700
 }
+.text-clear-row{display:flex;justify-content:flex-end;margin-top:8px}
+.text-clear-btn{padding:7px 12px;font-size:12px}
 .qr-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
 .qr-types{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:18px}
 .type-btn{
@@ -679,7 +681,7 @@ function renderQRFields(){
   photo:uploadFields('image/*'),
   music:uploadFields('audio/*'),
   video:uploadFields('video/*'),
-  text:`<label class="field-label">Your text</label><textarea id="qText" placeholder="Enter your text here..." oninput="updateTextWordCount()"></textarea><p id="textWordCount" class="panel-sub" aria-live="polite">0 / 5,000 words · Short Text QR</p><p class="panel-sub">Up to 700 words: direct QR when it fits. 701–5,000 words: securely upload as a text file and create a shareable-link QR.</p>`,
+  text:`<label class="field-label">Your text</label><textarea id="qText" placeholder="Enter your text here..." oninput="updateTextWordCount()"></textarea><div class="text-clear-row"><button type="button" class="secondary-btn text-clear-btn" onclick="clearTextInput()">✕ Clear Text</button></div><p id="textWordCount" class="panel-sub" aria-live="polite">0 / 5,000 words · Short Text QR</p><p class="panel-sub">Up to 700 words: direct QR when it fits. 701–5,000 words: securely upload as a text file and create a shareable-link QR.</p>`,
   url:`<label class="field-label">Website URL</label><input id="qUrl" placeholder="https://example.com">`,
   wifi:`<label class="field-label">Wi-Fi name (SSID)</label><input id="qSSID" placeholder="Wi-Fi network name"><label class="field-label">Password</label><input id="qPass" placeholder="Wi-Fi password"><label class="field-label">Security</label><select id="qSecurity"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">No password</option></select>`,
   whatsapp:`<label class="field-label">Phone number with country code</label><input id="qPhone" type="tel" placeholder="Example: 919876543210"><label class="field-label">Message (optional)</label><textarea id="qMessage" placeholder="Hello!"></textarea>`,
@@ -692,6 +694,16 @@ function renderQRFields(){
 function countTextWords(text){
  const trimmed=text.trim();
  return trimmed?trimmed.split(/\s+/u).length:0;
+}
+function clearTextInput(){
+ const field=document.getElementById('qText');
+ if(!field)return;
+ field.value='';
+ updateTextWordCount();
+ clearQR();
+ const errorBox=document.getElementById('qrError');
+ if(errorBox)errorBox.textContent='';
+ field.focus();
 }
 function updateTextWordCount(){
  const field=document.getElementById('qText');
